@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>名古屋美食投票</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="wrap">
+
+<header class="top">
+  <div>
+    <h1><span>名古屋美食投票</span></h1>
+    <p>2 月旅行・Google 4.5 星以上・每類最多投 3 票</p>
+  </div>
+  <button class="who" id="whoBtn" type="button" aria-label="更改暱稱"><small>暱稱（點我更改）</small><b id="whoName">尚未設定</b></button>
+</header>
+
+<nav class="views" role="tablist" aria-label="頁面">
+  <button type="button" role="tab" id="tabVote" data-view="vote" aria-selected="true">投票</button>
+  <button type="button" role="tab" id="tabResults" data-view="results" aria-selected="false">看結果</button>
+</nav>
+<div class="cats" role="tablist" aria-label="餐別" id="cats"></div>
+<div class="areas" id="areas" aria-label="區域篩選"></div>
+<p class="banner" id="banner" role="status" hidden></p>
+<p class="status" id="status" aria-live="polite">載入餐廳中…</p>
+
+<main id="list" aria-live="off"></main>
+<p class="foot">Google 評分與評論數查詢於 2026 年 12 月 21 日，之後可能變動。價位是每人大概花費的估計，營業時間與公休請點「地圖」確認。</p>
+
+<div class="sheet" id="sheet" hidden>
+  <form id="nickForm" autocomplete="off">
+    <h2 id="sheetTitle">先告訴大家你是誰</h2>
+    <p>暱稱會出現在結果頁「誰投的」。請用朋友認得、而且不跟別人重複的名字。</p>
+    <label for="nick">你的暱稱</label>
+    <input id="nick" name="nick" type="text" maxlength="12" inputmode="text" enterkeyhint="go" placeholder="例如：小安">
+    <p class="warn" id="nickWarn" role="alert" hidden></p>
+    <button class="go" id="nickGo" type="submit">開始投票</button>
+    <button class="cancel" id="nickCancel" type="button" hidden>取消</button>
+  </form>
+</div>
+<div class="toast" id="toast" role="status" hidden></div>
+
+</div>
+<script src="script.js"></script>
+</body>
+</html>
